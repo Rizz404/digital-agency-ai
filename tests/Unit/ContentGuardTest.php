@@ -71,9 +71,9 @@ class ContentGuardTest extends TestCase
     {
         $guard = new ContentGuard;
 
-        $this->assertStringContainsString('Maaf', $guard->refusal('id'));
-        $this->assertStringContainsString('Sorry', $guard->refusal('en'));
-        $this->assertStringContainsString('申し訳', $guard->refusal('ja'));
+        $this->assertStringContainsString('Saya tidak bisa membantu', $guard->refusal('id'));
+        $this->assertStringContainsString('I cannot help with that', $guard->refusal('en'));
+        $this->assertStringContainsString('対応できません', $guard->refusal('ja'));
         $this->assertSame($guard->refusal('en'), $guard->refusal('fr'));
     }
 }
