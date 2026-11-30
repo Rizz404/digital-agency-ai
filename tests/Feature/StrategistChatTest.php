@@ -330,6 +330,18 @@ class StrategistChatTest extends TestCase
         $this->assertStringNotContainsString('+6281234', $prompt);
     }
 
+    public function test_the_strategist_knows_the_real_package_names_without_a_tool_call(): void
+    {
+        $this->agency->servicePackages()->create(['name' => 'Hidden Item', 'slug' => 'hidden-item', 'category' => 'branding', 'price' => 32000, 'requirements' => ['brand_brief'], 'tags' => ['growth'], 'is_active' => false]);
+        $this->fakeReply();
+
+        $this->postJson('/demo/strategist/message', ['guest_token' => $this->startConversation(), 'message' => 'What do you offer?'])->assertOk();
+
+        $prompt = $this->systemPromptOfLastRequest();
+        $this->assertStringContainsString('Service packages (use these names and slugs): Brand Sprint (brand-sprint)', $prompt);
+        $this->assertStringNotContainsString('Hidden Item', $prompt);
+    }
+
     public function test_unknown_items_and_invalid_scenes_are_not_trusted(): void
     {
         $this->fakeReply();
