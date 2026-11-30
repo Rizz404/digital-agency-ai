@@ -8,7 +8,7 @@
     .stage-header .font-semibold { font-size:11px; }
     .stage-header .text-xs { font-size:9px; }
     .stage-tools { gap:6px; }
-    .stage-lang a { padding:8px 6px; font-size:10px; }
+    .stage-lang a { padding:8px 6px; min-width:24px; text-align:center; font-size:10px; }
     .stage-character { left:0; right:0; margin-inline:auto; height:148px; max-width:38%; bottom:66px; }
     .stage[data-scene="home"] .stage-character,.stage[data-scene="opening"] .stage-character { left:0; right:0; margin-inline:auto; height:220px; max-width:48%; bottom:66px; }
     .stage-welcome { top:100px; left:22px; right:22px; width:auto; bottom:305px; padding:0 4px 14px; }
