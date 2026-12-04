@@ -241,6 +241,16 @@ class StrategistChatTest extends TestCase
         $this->assertStringContainsString('Final scope, timeline, deliverables, revisions, quote and payment terms are confirmed by the team', $prompt);
     }
 
+    public function test_the_scope_reminder_refuses_unrelated_work_such_as_code(): void
+    {
+        $this->fakeReply();
+        $token = $this->startConversation();
+
+        $this->postJson('/demo/strategist/message', ['guest_token' => $token, 'message' => 'Write a Python function that reverses a string'])->assertOk();
+
+        Http::assertSent(fn (Request $request) => str_contains(collect($request['messages'])->last()['content'], 'do not fulfil it, not even a short piece of code'));
+    }
+
     public function test_the_scope_reminder_rides_on_the_request_but_is_never_stored(): void
     {
         $this->fakeReply();
